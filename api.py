@@ -29,33 +29,40 @@ from src.rag_pipeline import (
 )
 
 
-# Initialize RAG components when server starts
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    print("Initializing RAG application...")
+    print("STEP 1: Initializing RAG application...", flush=True)
 
+    print("STEP 2: Loading embedding model...", flush=True)
     embedding_manager = EmbeddingManager()
+    print("STEP 2 DONE", flush=True)
 
+    print("STEP 3: Initializing vector store...", flush=True)
     vector_store = VectorStore()
+    print("STEP 3 DONE", flush=True)
 
+    print("STEP 4: Initializing retriever...", flush=True)
     retriever = RAGRetriever(
         vector_store,
         embedding_manager
     )
+    print("STEP 4 DONE", flush=True)
 
+    print("STEP 5: Initializing Groq LLM...", flush=True)
     llm = initialize_llm()
+    print("STEP 5 DONE", flush=True)
 
     app.state.embedding_manager = embedding_manager
     app.state.vector_store = vector_store
     app.state.retriever = retriever
     app.state.llm = llm
 
-    print("RAG application is ready!")
+    print("RAG application is ready!", flush=True)
 
     yield
 
-    print("Shutting down RAG application...")
+    print("Shutting down RAG application...", flush=True)
 
 
 app = FastAPI(
