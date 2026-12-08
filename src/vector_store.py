@@ -18,26 +18,32 @@ class EmbeddingManager:
 
         self.model_name = model_name
 
-        print(f"Loading embedding model: {model_name}")
+        print(f"Loading embedding model: {model_name}", flush=True)
 
-        self.model = SentenceTransformer(model_name)
+        self.model = SentenceTransformer(
+            model_name,
+            device="cpu"
+        )
 
-        print("Embedding model loaded successfully.")
+        print("Embedding model loaded successfully.", flush=True)
 
     def generate_embeddings(self, texts):
 
         if not texts:
-            return np.empty((0, self.model.get_embedding_dimension()))
+            return np.empty(
+                (0, self.model.get_embedding_dimension())
+            )
 
         embeddings = self.model.encode(
             texts,
-            show_progress_bar=True
+            show_progress_bar=False,
+            batch_size=8,
+            convert_to_numpy=True
         )
 
-        print(f"Generated embeddings: {embeddings.shape}")
+        print(f"Generated embeddings: {embeddings.shape}", flush=True)
 
         return embeddings
-
 
 class VectorStore:
 
