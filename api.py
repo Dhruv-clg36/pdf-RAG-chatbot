@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 import shutil
 from contextlib import asynccontextmanager
 

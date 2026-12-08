@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from src.config import (
     PDF_DIRECTORY,
     TOP_K,

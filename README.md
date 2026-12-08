@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # PDF RAG Application
 
 A Retrieval-Augmented Generation (RAG) application that allows users to ask questions about PDF documents.
